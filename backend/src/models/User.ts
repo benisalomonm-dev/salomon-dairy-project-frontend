@@ -1,9 +1,9 @@
-import { Table, Column, Model, DataType } from 'sequelize-typescript';
-import bcrypt from 'bcryptjs';
-import crypto from 'crypto';
+import { Table, Column, Model, DataType } from "sequelize-typescript";
+import bcrypt from "bcryptjs";
+import crypto from "crypto";
 
 @Table({
-  tableName: 'users',
+  tableName: "users",
   timestamps: true,
 })
 export class User extends Model {
@@ -34,9 +34,9 @@ export class User extends Model {
   password!: string;
 
   @Column({
-    type: DataType.ENUM('admin', 'manager', 'operator', 'driver', 'viewer'),
+    type: DataType.ENUM("admin", "manager", "operator", "driver", "viewer"),
     allowNull: false,
-    defaultValue: 'viewer',
+    defaultValue: "viewer",
   })
   role!: string;
 
@@ -53,9 +53,9 @@ export class User extends Model {
   avatar?: string;
 
   @Column({
-    type: DataType.ENUM('active', 'inactive', 'suspended'),
+    type: DataType.ENUM("active", "inactive", "suspended"),
     allowNull: false,
-    defaultValue: 'active',
+    defaultValue: "active",
   })
   status!: string;
 
@@ -84,12 +84,12 @@ export class User extends Model {
 
   // Generate password reset token
   getResetPasswordToken(): string {
-    const resetToken = crypto.randomBytes(20).toString('hex');
+    const resetToken = crypto.randomBytes(20).toString("hex");
 
     this.resetPasswordToken = crypto
-      .createHash('sha256')
+      .createHash("sha256")
       .update(resetToken)
-      .digest('hex');
+      .digest("hex");
 
     this.resetPasswordExpire = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 
@@ -106,7 +106,7 @@ export class User extends Model {
     });
 
     User.beforeUpdate(async (user: User) => {
-      if (user.changed('password')) {
+      if (user.changed("password")) {
         const salt = await bcrypt.genSalt(10);
         user.password = await bcrypt.hash(user.password, salt);
       }

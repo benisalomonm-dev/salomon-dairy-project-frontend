@@ -16,60 +16,57 @@ const seedData = async () => {
     await sequelize.authenticate();
     console.log('✅ Database Connected');
 
-    // Initialize hooks
-    User.initHooks();
-    Product.initHooks();
-    Order.initHooks();
-    Batch.initHooks();
-    Invoice.initHooks();
-
     // Sync database (recreate tables)
     await sequelize.sync({ force: true });
     console.log('🧹 Database tables recreated');
 
-    // Create 5 users with different roles
-    const users = await User.bulkCreate([
-      {
-        name: 'Admin User',
-        email: 'admin@dairy.com',
-        password: 'admin123',
-        role: 'admin',
-        phone: '+33612345678',
-        status: 'active',
-      },
-      {
-        name: 'Manager Pierre',
-        email: 'manager@dairy.com',
-        password: 'manager123',
-        role: 'manager',
-        phone: '+33612345679',
-        status: 'active',
-      },
-      {
-        name: 'Operator Marie',
-        email: 'operator@dairy.com',
-        password: 'operator123',
-        role: 'operator',
-        phone: '+33612345680',
-        status: 'active',
-      },
-      {
-        name: 'Driver Jean',
-        email: 'driver@dairy.com',
-        password: 'driver123',
-        role: 'driver',
-        phone: '+33612345681',
-        status: 'active',
-      },
-      {
-        name: 'Viewer Sophie',
-        email: 'viewer@dairy.com',
-        password: 'viewer123',
-        role: 'viewer',
-        phone: '+33612345682',
-        status: 'active',
-      },
-    ], { individualHooks: true });
+    // Create 5 users with different roles (using individual creates to ensure password hashing)
+    const users = [];
+    
+    users.push(await User.create({
+      name: 'Admin User',
+      email: 'admin@dairy.com',
+      password: 'admin123',
+      role: 'admin',
+      phone: '+33612345678',
+      status: 'active',
+    }));
+    
+    users.push(await User.create({
+      name: 'Manager Pierre',
+      email: 'manager@dairy.com',
+      password: 'manager123',
+      role: 'manager',
+      phone: '+33612345679',
+      status: 'active',
+    }));
+    
+    users.push(await User.create({
+      name: 'Operator Marie',
+      email: 'operator@dairy.com',
+      password: 'operator123',
+      role: 'operator',
+      phone: '+33612345680',
+      status: 'active',
+    }));
+    
+    users.push(await User.create({
+      name: 'Driver Jean',
+      email: 'driver@dairy.com',
+      password: 'driver123',
+      role: 'driver',
+      phone: '+33612345681',
+      status: 'active',
+    }));
+    
+    users.push(await User.create({
+      name: 'Viewer Sophie',
+      email: 'viewer@dairy.com',
+      password: 'viewer123',
+      role: 'viewer',
+      phone: '+33612345682',
+      status: 'active',
+    }));
 
     console.log('👥 Created 5 users');
 
